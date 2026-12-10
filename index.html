@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael A. Carrier | Antitrust &amp; Intellectual Property Law</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #1e293b; background-color: #faf9f6; }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .dropdown:hover .dropdown-menu { display: block; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Top Navigation (Bernstein-inspired editorial header with nested dropdowns) -->
+  <header class="bg-[#faf9f6]/95 backdrop-blur border-b border-stone-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#home" onclick="showPage('home')" class="serif text-2xl font-bold tracking-tight text-slate-900">
+        Michael A. Carrier
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-700">
+        <a href="#home" onclick="showPage('home')" class="hover:text-amber-700 transition">Home</a>
+        <a href="#about" onclick="navigateToSection('home', 'about')" class="hover:text-amber-700 transition">About</a>
+
+        <!-- Books Dropdown -->
+        <div class="relative dropdown py-2">
+          <button onclick="navigateToSection('home', 'books')" class="inline-flex items-center gap-1 hover:text-amber-700 transition">
+            <span>Books</span>
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-menu hidden absolute left-0 top-full w-72 bg-white border border-stone-200 rounded-lg shadow-xl py-2 z-40">
+            <a href="#book-details" onclick="showPage('book-details')" class="block px-4 py-2.5 text-sm text-slate-800 hover:bg-stone-50">
+              <span class="font-semibold block">Competition and Intellectual Property Law</span>
+              <span class="text-xs text-amber-700 font-medium">New Open Access Book (2026) →</span>
+            </a>
+            <div class="border-t border-stone-100 my-1"></div>
+            <a href="https://global.oup.com/academic/product/innovation-for-the-21st-century-9780199794287?cc=us&lang=en&" target="_blank" rel="noopener" class="block px-4 py-2 text-sm text-slate-700 hover:bg-stone-50">
+              Innovation for the 21st Century (OUP)
+            </a>
+            <a href="https://www.e-elgar.com/shop/usd/intellectual-property-and-competition-9781848442184.html" target="_blank" rel="noopener" class="block px-4 py-2 text-sm text-slate-700 hover:bg-stone-50">
+              Critical Concepts in IP Law: Competition
+            </a>
+            <a href="https://law-store.wolterskluwer.com/s/product/intlctl-prpantitrustanalysis-antitrust-prncplhovenkamp3mo-subvitallaw-3r/01t0f00000NY7aYAAT?srsltid=AY6E961aRSC0yOpezdoRGpAJ5UMgyA_UAXQv7I3mpwQrpX62vopKzsAE" target="_blank" rel="noopener" class="block px-4 py-2 text-sm text-slate-700 hover:bg-stone-50">
+              IP and Antitrust Law Treatise (3d ed.)
+            </a>
+          </div>
+        </div>
+
+        <a href="https://law.rutgers.edu/bio/mcarrier" target="_blank" rel="noopener" class="hover:text-amber-700 transition">Scholarship</a>
+
+        <!-- Public Appearances Dropdown with 3 italicized nested sections -->
+        <div class="relative dropdown py-2">
+          <button onclick="navigateToSection('home', 'appearances')" class="inline-flex items-center gap-1 hover:text-amber-700 transition">
+            <span>Public Appearances</span>
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-menu hidden absolute left-0 top-full w-64 bg-white border border-stone-200 rounded-lg shadow-xl py-2 z-40">
+            <a href="#testimony" onclick="navigateToSection('home', 'testimony')" class="block px-4 py-2 text-sm italic text-slate-700 hover:bg-stone-50 hover:text-amber-800">
+              Congressional testimony
+            </a>
+            <a href="#awards" onclick="navigateToSection('home', 'awards')" class="block px-4 py-2 text-sm italic text-slate-700 hover:bg-stone-50 hover:text-amber-800">
+              Writing awards
+            </a>
+            <a href="#media" onclick="navigateToSection('home', 'media')" class="block px-4 py-2 text-sm italic text-slate-700 hover:bg-stone-50 hover:text-amber-800">
+              Selected media appearances
+            </a>
+          </div>
+        </div>
+
+        <a href="#personal" onclick="navigateToSection('home', 'personal')" class="hover:text-amber-700 transition">Personal</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="lg:hidden p-2 rounded-md text-slate-700 hover:bg-stone-200" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-200 px-6 py-4 space-y-3 text-sm">
+      <a href="#home" onclick="showPage('home'); closeMobile()" class="block font-medium text-slate-800">Home</a>
+      <a href="#about" onclick="navigateToSection('home', 'about'); closeMobile()" class="block font-medium text-slate-800">About</a>
+      <a href="#book-details" onclick="showPage('book-details'); closeMobile()" class="block font-medium text-amber-800">Featured Book: Competition &amp; IP Law</a>
+      <a href="#books" onclick="navigateToSection('home', 'books'); closeMobile()" class="block font-medium text-slate-800">All Books &amp; Treatise</a>
+      <a href="https://law.rutgers.edu/bio/mcarrier" target="_blank" rel="noopener" class="block font-medium text-slate-800">Scholarship (Rutgers Bio)</a>
+      <div class="pt-1 border-t border-stone-100">
+        <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Public Appearances</span>
+        <a href="#testimony" onclick="navigateToSection('home', 'testimony'); closeMobile()" class="block pl-3 py-1 italic text-slate-700">Congressional testimony</a>
+        <a href="#awards" onclick="navigateToSection('home', 'awards'); closeMobile()" class="block pl-3 py-1 italic text-slate-700">Writing awards</a>
+        <a href="#media" onclick="navigateToSection('home', 'media'); closeMobile()" class="block pl-3 py-1 italic text-slate-700">Selected media appearances</a>
+      </div>
+      <a href="#personal" onclick="navigateToSection('home', 'personal'); closeMobile()" class="block font-medium text-slate-800 pt-1 border-t border-stone-100">Personal</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: MAIN AUTHOR HOME PAGE                                         -->
+  <!-- ===================================================================== -->
+  <main id="page-home">
+
+    <!-- Prominent Featured Book Hero -->
+    <section class="bg-slate-900 text-white py-16 md:py-24 border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
+        <div class="md:col-span-7 space-y-6">
+          <div class="inline-flex items-center space-x-2 bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full">
+            <span>New Open Access Book</span>
+            <span>•</span>
+            <span>Edward Elgar Publishing</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white">
+            Competition and Intellectual Property Law
+          </h1>
+          <p class="serif italic text-2xl text-slate-300">
+            Pharmaceuticals and High Technology
+          </p>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            How competition and antitrust law can police intellectual property misuse to lower drug prices, protect small businesses, and promote genuine innovation.
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="#book-details" onclick="showPage('book-details')"
+               class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-6 py-3.5 rounded-md shadow-lg transition">
+              Learn more about the book →
+            </a>
+            <a href="https://www.elgaronline.com/monobook-oa/book/9781035364244/9781035364244.xml" target="_blank" rel="noopener"
+               class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium px-5 py-3.5 rounded-md transition">
+              Read Free (Open Access)
+            </a>
+            <a href="https://www.e-elgar.com/shop/gbp/competition-and-intellectual-property-law-9781035364237.html" target="_blank" rel="noopener"
+               class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium px-5 py-3.5 rounded-md transition">
+              Order Hardback
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 flex justify-center">
+          <a href="#book-details" onclick="showPage('book-details')" class="group block">
+            <img
+              src="cover.jpg"
+              alt="Competition and Intellectual Property Law by Michael A. Carrier"
+              class="w-72 sm:w-80 rounded-lg shadow-2xl border border-slate-700 group-hover:scale-[1.02] transition duration-300"
+            />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (with Rutgers photo & Academic Work sub-page link) -->
+    <section id="about" class="py-20 max-w-5xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-12 items-center">
+        <div class="md:col-span-4 flex justify-center">
+          <div class="relative">
+            <img
+              src="headshot.jpg"
+              onerror="this.src='https://law.rutgers.edu/sites/law/files/styles/faculty_profile/public/2023-08/Carrier_Michael.jpg'; this.onerror=null;"
+              alt="Professor Michael A. Carrier"
+              class="w-64 h-72 object-cover rounded-xl shadow-lg border border-stone-200 bg-stone-200"
+            />
+            <p class="text-xs text-slate-500 mt-3 text-center">
+              Board of Governors Professor, Rutgers Law School
+            </p>
+          </div>
+        </div>
+
+        <div class="md:col-span-8 space-y-5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-800">About</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Michael A. Carrier</h2>
+          <p class="text-slate-700 text-lg leading-relaxed">
+            I am a leading authority in antitrust and intellectual property law with expertise in the pharmaceutical and high-technology industries. I frequently talk to the media and am cited by courts. I am a co-author of the leading IP/antitrust treatise and the author of more than 160 articles and book chapters. I was the third most cited professor in Food &amp; Drug Law in the 2026 HeinOnline Scholarly Impact Rankings and the third most cited antitrust professor between 2016 and 2020.
+          </p>
+          <div class="pt-2">
+            <a href="#academic-work" onclick="showPage('academic-work')"
+               class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3 rounded-md shadow transition">
+              <span>Learn more about Michael’s Academic Work</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Books & Scholarship Section -->
+    <section id="books" class="bg-white border-y border-stone-200 py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-800">Books &amp; Treatise</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Books &amp; Scholarship</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Featured Book Card -->
+          <div class="bg-[#faf9f6] p-7 rounded-xl border border-stone-200 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Edward Elgar Publishing • 2026</span>
+              <h3 class="text-2xl font-bold text-slate-900">Competition and Intellectual Property Law: Pharmaceuticals and High Technology</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Examines how antitrust law addresses IP misuse across drug pricing, patent settlements, product hopping, regulatory abuse, standards, and patent pools.
+              </p>
+            </div>
+            <div class="pt-5 flex flex-wrap gap-3">
+              <a href="#book-details" onclick="showPage('book-details')" class="text-sm font-semibold text-amber-800 hover:underline">
+                Explore Book, Video &amp; Reviews →
+              </a>
+            </div>
+          </div>
+
+          <!-- Innovation Book Card -->
+          <div class="bg-[#faf9f6] p-7 rounded-xl border border-stone-200 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Oxford University Press • 2009 / 2011</span>
+              <h3 class="text-2xl font-bold text-slate-900">Innovation for the 21st Century: Harnessing the Power of Intellectual Property and Antitrust Law</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Offers a comprehensive framework for aligning copyright, patent, and antitrust policies to foster 21st-century innovation.
+              </p>
+            </div>
+            <div class="pt-5">
+              <a href="https://global.oup.com/academic/product/innovation-for-the-21st-century-9780199794287?cc=us&lang=en&" target="_blank" rel="noopener" class="text-sm font-semibold text-blue-800 hover:underline">
+                View at Oxford University Press →
+              </a>
+            </div>
+          </div>
+
+          <!-- Edited Volume Card -->
+          <div class="bg-[#faf9f6] p-7 rounded-xl border border-stone-200 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Edward Elgar Publishing • 2011 (Editor)</span>
+              <h3 class="text-2xl font-bold text-slate-900">Critical Concepts in Intellectual Property Law: Competition</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                An authoritative edited collection bringing together foundational scholarship on the interface between competition policy and IP rights.
+              </p>
+            </div>
+            <div class="pt-5">
+              <a href="https://www.e-elgar.com/shop/usd/intellectual-property-and-competition-9781848442184.html" target="_blank" rel="noopener" class="text-sm font-semibold text-blue-800 hover:underline">
+                View at Edward Elgar →
+              </a>
+            </div>
+          </div>
+
+          <!-- Treatise Card -->
+          <div class="bg-[#faf9f6] p-7 rounded-xl border border-stone-200 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Wolters Kluwer • 3d Edition (2017)</span>
+              <h3 class="text-2xl font-bold text-slate-900">IP and Antitrust Law: An Analysis of Antitrust Principles Applied to Intellectual Property Law</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Co-authored with Herbert Hovenkamp, Mark D. Janis, Mark A. Lemley, and Christopher R. Leslie. The leading multi-volume treatise in the field.
+              </p>
+            </div>
+            <div class="pt-5">
+              <a href="https://law-store.wolterskluwer.com/s/product/intlctl-prpantitrustanalysis-antitrust-prncplhovenkamp3mo-subvitallaw-3r/01t0f00000NY7aYAAT?srsltid=AY6E961aRSC0yOpezdoRGpAJ5UMgyA_UAXQv7I3mpwQrpX62vopKzsAE" target="_blank" rel="noopener" class="text-sm font-semibold text-blue-800 hover:underline">
+                View Treatise →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scholarship Banner -->
+        <div class="mt-8 bg-slate-900 text-white rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h3 class="text-2xl font-bold">Articles, Book Chapters &amp; Amicus Briefs</h3>
+            <p class="text-sm text-slate-300 mt-1">
+              Explore more than 160 law review articles, book chapters, and judicial citations on Michael’s Rutgers Law faculty page.
+            </p>
+          </div>
+          <a href="https://law.rutgers.edu/bio/mcarrier" target="_blank" rel="noopener"
+             class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm px-6 py-3 rounded-md shrink-0 text-center transition">
+            View Full Scholarship →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Appearances Section (with 3 italicized sub-sections) -->
+    <section id="appearances" class="py-20 max-w-5xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-widest text-amber-800">Testimony, Honors &amp; Press</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Public Appearances</h2>
+      </div>
+
+      <div class="space-y-12">
+        <!-- 1. Congressional Testimony -->
+        <div id="testimony" class="bg-white rounded-xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+          <h3 class="serif italic text-2xl font-bold text-slate-900 mb-5 pb-3 border-b border-stone-100">
+            Congressional testimony
+          </h3>
+          <ul class="divide-y divide-stone-100 text-sm">
+            <li class="py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <span class="font-medium text-slate-800">2026 House Judiciary Committee, Subcommittee on Courts, Intellectual Property, Artificial Intelligence, and the Internet</span>
+              <a href="https://www.youtube.com/watch?v=7DDI2FuGp1c" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Watch Video →</a>
+            </li>
+            <li class="py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <span class="font-medium text-slate-800">2021 House Energy &amp; Commerce Committee — Negotiating a Better Deal: Legislation to Lower the Cost of Prescription Drugs</span>
+              <a href="https://democrats-energycommerce.house.gov/committee-activity/hearings/hearing-on-negotiating-a-better-deal-legislation-to-lower-the-cost-of" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Hearing Record →</a>
+            </li>
+            <li class="py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <span class="font-medium text-slate-800">2021 House Judiciary Committee</span>
+              <a href="https://www.youtube.com/watch?v=egvv7k992rI" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Watch Video →</a>
+            </li>
+            <li class="py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <span class="font-medium text-slate-800">2019 Senate Judiciary Committee — Hearing on Prescription Drug Prices</span>
+              <a href="https://www.c-span.org/program/senate-committee/senate-judiciary-hearing-on-prescription-drug-prices/526133" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Watch on C-SPAN →</a>
+            </li>
+            <li class="py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <span class="font-medium text-slate-800">2019 House Energy &amp; Commerce Committee</span>
+              <a href="https://www.congress.gov/event/116th-congress/house-event/109970" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Congress.gov Record →</a>
+            </li>
+            <li class="py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <span class="font-medium text-slate-800">2019 House Energy &amp; Commerce Committee — Lowering the Cost of Prescription Drugs: Reducing Barriers to Market Competition</span>
+              <a href="https://democrats-energycommerce.house.gov/committee-activity/hearings/hearing-on-lowering-the-cost-of-prescription-drugs-reducing-barriers-to" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Hearing Record →</a>
+            </li>
+            <li class="py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <span class="font-medium text-slate-800">2013 Senate Judiciary Committee — Patent Settlements for Generic Drugs</span>
+              <a href="https://www.c-span.org/program/senate-committee/patent-settlements-for-generic-drugs/317790" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Watch on C-SPAN →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 2. Writing Awards & 3. Selected Media Appearances -->
+        <div class="grid md:grid-cols-2 gap-8">
+          <div id="awards" class="bg-white rounded-xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+            <h3 class="serif italic text-2xl font-bold text-slate-900 mb-5 pb-3 border-b border-stone-100">
+              Writing awards
+            </h3>
+            <ul class="divide-y divide-stone-100 text-sm">
+              <li class="py-3 flex justify-between items-center gap-3">
+                <span class="font-medium text-slate-800">Antitrust Writing Award Presentation I</span>
+                <a href="https://www.youtube.com/watch?v=pNsasbMSY9c" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Watch Video →</a>
+              </li>
+              <li class="py-3 flex justify-between items-center gap-3">
+                <span class="font-medium text-slate-800">Antitrust Writing Award Presentation II</span>
+                <a href="https://www.youtube.com/watch?v=w5qiY1lMcXc" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Watch Video →</a>
+              </li>
+            </ul>
+          </div>
+
+          <div id="media" class="bg-white rounded-xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+            <h3 class="serif italic text-2xl font-bold text-slate-900 mb-5 pb-3 border-b border-stone-100">
+              Selected media appearances
+            </h3>
+            <ul class="divide-y divide-stone-100 text-sm">
+              <li class="py-3 flex justify-between items-center gap-3">
+                <span class="font-medium text-slate-800">CBS News — Drug companies’ alleged tactics to delay cheaper generic drugs</span>
+                <a href="https://www.cbsnews.com/news/drug-companies-alleged-tactics-delay-cheaper-generic-drugs/" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Read / Watch →</a>
+              </li>
+              <li class="py-3 flex justify-between items-center gap-3">
+                <span class="font-medium text-slate-800">PBS NewsHour — Do prescription drug middlemen help keep prices high?</span>
+                <a href="https://www.thirteen.org/programs/pbs-newshour/do-prescription-drug-middlemen-help-keep-prices-high-1534010348/" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Watch Segment →</a>
+              </li>
+              <li class="py-3 flex justify-between items-center gap-3">
+                <span class="font-medium text-slate-800">NBC10 Philadelphia Investigators — Product Hopping</span>
+                <a href="https://www.nbcphiladelphia.com/video/news/local/nbc10-investigators_-product-hopping_philadelphia/37799/" target="_blank" rel="noopener" class="text-blue-800 font-semibold hover:underline shrink-0">Watch Segment →</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Section -->
+    <section id="personal" class="bg-stone-100 border-t border-stone-200 py-16">
+      <div class="max-w-3xl mx-auto px-6 text-center space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-widest text-amber-800">Beyond the Law</p>
+        <h2 class="text-3xl font-bold text-slate-900">Personal</h2>
+        <p class="text-slate-700 text-lg leading-relaxed">
+          In my free time, I’m a tympanist with the Lansdowne Symphony Orchestra, run a weekly basketball game, and enjoy weightlifting and cooking.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: EMBEDDED BOOK DETAILS PAGE ("Learn more about the book")      -->
+  <!-- ===================================================================== -->
+  <section id="page-book-details" class="hidden">
+    <!-- Top Return Bar -->
+    <div class="bg-stone-100 border-b border-stone-200">
+      <div class="max-w-5xl mx-auto px-6 py-3 flex justify-between items-center text-sm">
+        <a href="#home" onclick="showPage('home')" class="font-semibold text-slate-700 hover:text-amber-800">
+          ← Back to Michael A. Carrier
+        </a>
+        <span class="text-slate-500 hidden sm:inline">Competition and Intellectual Property Law (2026)</span>
+      </div>
+    </div>
+
+    <!-- Book Header + One-Sentence Overview + Dual Action Buttons -->
+    <div class="bg-slate-900 text-white py-14 md:py-20">
+      <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-7 space-y-5">
+          <div class="inline-flex items-center space-x-2 bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
+            <span>Open Access Title</span>
+            <span>•</span>
+            <span>Edward Elgar Publishing</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
+            Competition and Intellectual Property Law
+          </h1>
+          <p class="serif italic text-xl text-slate-300">
+            Pharmaceuticals and High Technology
+          </p>
+          <p class="text-slate-200 leading-relaxed">
+            A comprehensive analysis of how antitrust law can police IP misuse to lower drug prices, protect small businesses, and promote genuine innovation.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="https://www.elgaronline.com/monobook-oa/book/9781035364244/9781035364244.xml" target="_blank" rel="noopener"
+               class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-6 py-3 rounded-md shadow transition">
+              Read Free (Open Access)
+            </a>
+            <a href="https://www.e-elgar.com/shop/gbp/competition-and-intellectual-property-law-9781035364237.html" target="_blank" rel="noopener"
+               class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-6 py-3 rounded-md shadow transition">
+              Order Hardback
+            </a>
+          </div>
+          <p class="text-xs text-slate-400">
+            Published November 2026 • 244 pp • ISBN: 978 1 03536 423 7 • Principles of Competition Law Series
+          </p>
+        </div>
+
+        <div class="md:col-span-5 flex justify-center">
+          <img
+            src="cover.jpg"
+            alt="Competition and Intellectual Property Law by Michael A. Carrier"
+            class="w-64 sm:w-72 rounded-lg shadow-2xl border border-slate-700"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Video / About the Book -->
+    <div class="py-16 max-w-5xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-10 items-start">
+        <div class="md:col-span-6">
+          <div class="bg-slate-900 rounded-xl overflow-hidden shadow-lg border border-stone-200">
+            <video controls preload="metadata" class="w-full aspect-video bg-black">
+              <source src="video_1.mov" type="video/mp4">
+              <source src="video_1.mov" type="video/quicktime">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <p class="text-xs text-slate-500 mt-2 text-center">
+            Professor Michael A. Carrier introduces the core themes of the book (1:46).
+          </p>
+        </div>
+
+        <div class="md:col-span-6 space-y-4">
+          <h2 class="text-3xl font-bold text-slate-900">About the Book</h2>
+          <p class="text-slate-700 leading-relaxed">
+            This book brings the insights of competition and antitrust law into intellectual property (IP) law's central question: <strong>how to ensure innovation incentives while maintaining access.</strong>
+          </p>
+          <p class="text-slate-700 leading-relaxed">
+            Focusing on the pharmaceutical and high-technology industries, Carrier addresses "easy calls" where firms with monopoly power abuse regulatory regimes, breach reasonable licensing promises, or engage in conduct that makes sense only by harming rivals—including pay-for-delay patent settlements, product hopping, regulatory abuse, high drug prices, patent pools, and abuses in standard-setting organizations.
+          </p>
+          <div class="bg-amber-50 border-l-4 border-amber-600 p-4 rounded-r-md text-sm text-slate-700">
+            <strong>Free Open Access:</strong> Available to read, download, and share at no cost on <a href="https://www.elgaronline.com/monobook-oa/book/9781035364244/9781035364244.xml" target="_blank" rel="noopener" class="text-amber-900 underline font-medium">Elgaronline</a> under a CC BY-NC-ND 4.0 license, supported by the Rutgers Center for Corporate Law and Governance.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Critical Acclaim -->
+    <div class="bg-white border-y border-stone-200 py-16">
+      <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Critical Acclaim</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <blockquote class="bg-[#faf9f6] p-6 rounded-lg border border-stone-200 flex flex-col justify-between">
+            <p class="text-slate-700 italic text-sm leading-relaxed mb-4">
+              “There is no one more expert on the intersection of antitrust and intellectual property law than Michael Carrier. In tracing how these doctrines interact in pharmaceuticals and high technology, two of the most important sectors of the modern economy, he demonstrates the stakes of their relationship for both consumers and innovation.”
+            </p>
+            <footer class="text-xs font-semibold text-slate-900">
+              — Rebecca Kelly Slaughter, <span class="font-normal text-slate-600">former Commissioner and Acting Chair of the Federal Trade Commission</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-[#faf9f6] p-6 rounded-lg border border-stone-200 flex flex-col justify-between">
+            <p class="text-slate-700 italic text-sm leading-relaxed mb-4">
+              “A comprehensive and elegantly written study of the relationship between intellectual property rights and competition policy, with a focus on the pharmaceutical industry. This should be on the shelf of every practitioner who works in this area.”
+            </p>
+            <footer class="text-xs font-semibold text-slate-900">
+              — Herbert Hovenkamp, <span class="font-normal text-slate-600">University of Pennsylvania</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-[#faf9f6] p-6 rounded-lg border border-stone-200 flex flex-col justify-between">
+            <p class="text-slate-700 italic text-sm leading-relaxed mb-4">
+              “High drug prices are enabled by a complex web of laws, policies, and anti-competitive tactics. Michael Carrier makes these complexities accessible, and shows how competition and antitrust enforcement can restore balance.”
+            </p>
+            <footer class="text-xs font-semibold text-slate-900">
+              — Merith Basey, <span class="font-normal text-slate-600">CEO of Patients For Affordable Drugs</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-[#faf9f6] p-6 rounded-lg border border-stone-200 flex flex-col justify-between">
+            <p class="text-slate-700 italic text-sm leading-relaxed mb-4">
+              “Professor Michael Carrier's new book shows how IP rights holders have abused the system and provides a road-map for using antitrust law to rein them in... a scholarly tour-de-force and a must-read for policy-makers, lawyers, and judges.”
+            </p>
+            <footer class="text-xs font-semibold text-slate-900">
+              — Harry First, <span class="font-normal text-slate-600">New York University School of Law</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-[#faf9f6] p-6 rounded-lg border border-stone-200 flex flex-col justify-between md:col-span-2">
+            <p class="text-slate-700 italic text-sm leading-relaxed mb-4">
+              “Drawing on Professor Michael A. Carrier's unparalleled expertise in the field, the book provides invaluable insights and offers new perspectives at the intersection of competition and intellectual property law in the pharmaceuticals and high technology sector, addressing some of the most profound issues facing our economy and society today.”
+            </p>
+            <footer class="text-xs font-semibold text-slate-900">
+              — Duncan Matthews, <span class="font-normal text-slate-600">Queen Mary University of London, UK</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="py-16 max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Table of Contents</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-lg border border-stone-200 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">Part I</p>
+          <h3 class="text-xl font-bold text-slate-900 mb-4">Competition and Intellectual Property</h3>
+          <ol class="text-sm text-slate-600 space-y-2 list-decimal list-inside">
+            <li>Introduction: IP's expansion and competition's constraint</li>
+            <li>Intellectual property</li>
+            <li>Antitrust</li>
+            <li>Conflict, history, and refusals to license</li>
+            <li>Apple and non-refusals to deal</li>
+          </ol>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg border border-stone-200 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">Part II</p>
+          <h3 class="text-xl font-bold text-slate-900 mb-4">Pharmaceuticals</h3>
+          <ol start="6" class="text-sm text-slate-600 space-y-2 list-decimal list-inside">
+            <li>Pharmaceutical industry</li>
+            <li>Settlements</li>
+            <li>Product hopping</li>
+            <li>Product hopping and PBMs</li>
+            <li>Regulatory abuse</li>
+            <li>High drug prices in the United States</li>
+            <li>High drug prices in the European Union</li>
+          </ol>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg border border-stone-200 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">Part III</p>
+          <h3 class="text-xl font-bold text-slate-900 mb-4">High Technology</h3>
+          <ol start="13" class="text-sm text-slate-600 space-y-2 list-decimal list-inside">
+            <li>Standards: United States</li>
+            <li>Standards: Global</li>
+            <li>Harms from standards abuses</li>
+            <li>Patent pools</li>
+          </ol>
+          <p class="text-sm text-slate-600 mt-3 pt-2 border-t border-stone-100">
+            <strong>Conclusion:</strong> Competition law's benefits for IP
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Talks, Blog Posts & Media -->
+    <div class="bg-white border-t border-stone-200 py-14">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-slate-900 mb-6 text-center">Talks, Blog Posts &amp; Media</h2>
+        <div class="divide-y divide-stone-200 border border-stone-200 rounded-lg bg-[#faf9f6] px-6">
+          <div class="py-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Upcoming Talks &amp; Articles</span>
+              <p class="font-medium text-slate-900">Coming soon!</p>
+            </div>
+          </div>
+          <div class="py-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Publisher Page</span>
+              <p class="font-medium text-slate-900">Edward Elgar Publishing — Hardback &amp; Book Details</p>
+            </div>
+            <a href="https://www.e-elgar.com/shop/gbp/competition-and-intellectual-property-law-9781035364237.html" target="_blank" rel="noopener" class="text-sm font-semibold text-blue-800 hover:underline shrink-0">
+              Visit Shop →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: ACADEMIC WORK PAGE ("Learn more about Michael's Academic Work") -->
+  <!-- ===================================================================== -->
+  <section id="page-academic-work" class="hidden">
+    <!-- Top Return Bar -->
+    <div class="bg-stone-100 border-b border-stone-200">
+      <div class="max-w-4xl mx-auto px-6 py-3 flex justify-between items-center text-sm">
+        <a href="#home" onclick="showPage('home')" class="font-semibold text-slate-700 hover:text-amber-800">
+          ← Back to Michael A. Carrier
+        </a>
+        <a href="https://law.rutgers.edu/bio/mcarrier" target="_blank" rel="noopener" class="text-blue-800 font-medium hover:underline">
+          Rutgers Law Faculty Profile →
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-3xl mx-auto px-6 py-16 space-y-6">
+      <div class="space-y-2 border-b border-stone-200 pb-6">
+        <p class="text-xs font-semibold uppercase tracking-widest text-amber-800">Biography &amp; Research</p>
+        <h1 class="text-4xl sm:text-5xl font-bold text-slate-900">Academic Work</h1>
+      </div>
+
+      <div class="space-y-5 text-slate-700 text-lg leading-relaxed">
+        <p>
+          Hi! I am a law professor who studies antitrust and intellectual property law with special attention to the pharmaceutical and high-technology industries. I am frequently quoted in the media and have written more than 160 law review articles and book chapters on these topics.
+        </p>
+        <p>
+          My new book, <a href="#book-details" onclick="showPage('book-details')" class="font-semibold text-amber-800 underline decoration-amber-400 hover:text-amber-900"><em>Competition and Intellectual Property Law</em></a>, explores how competition law can address the misuse of IP rights. Using real-world examples, the book examines issues such as patent settlements, product hopping, regulatory abuse, high drug prices, patent pools, and industry standards.
+        </p>
+        <p>
+          I also am the author of <a href="https://global.oup.com/academic/product/innovation-for-the-21st-century-9780199794287?cc=us&lang=en&" target="_blank" rel="noopener" class="text-blue-800 underline hover:text-blue-950"><em>Innovation for the 21st Century: Harnessing the Power of Intellectual Property and Antitrust Law</em></a> (Oxford University Press 2009, paperback 2011) and the editor of <a href="https://www.e-elgar.com/shop/usd/intellectual-property-and-competition-9781848442184.html" target="_blank" rel="noopener" class="text-blue-800 underline hover:text-blue-950"><em>Critical Concepts in Intellectual Property Law: Competition</em></a> (Edward Elgar Publishing 2011). With Professors Hovenkamp, Janis, Lemley, and Leslie, I am a co-author of the leading IP/antitrust treatise, <a href="https://law-store.wolterskluwer.com/s/product/intlctl-prpantitrustanalysis-antitrust-prncplhovenkamp3mo-subvitallaw-3r/01t0f00000NY7aYAAT?srsltid=AY6E961aRSC0yOpezdoRGpAJ5UMgyA_UAXQv7I3mpwQrpX62vopKzsAE" target="_blank" rel="noopener" class="text-blue-800 underline hover:text-blue-950"><em>IP and Antitrust Law: An Analysis of Antitrust Principles Applied to Intellectual Property Law</em></a> (3d ed. 2017).
+        </p>
+        <p>
+          My scholarship has been cited in many judicial opinions, including those of the U.S. Supreme Court. I have testified before Congress 7 times, and have also appeared before government agencies.
+        </p>
+        <p>
+          I try to offer my expertise to the profession. I am a Contributing Editor of the <em>Antitrust Law Journal</em>; member of the Board of Advisors of the American Antitrust Institute; former policy volunteer on the 2020 Biden-Harris campaign; former participant on the ABA Antitrust 2016 Presidential Task Force; past chair of the Executive Committee of the Antitrust and Economic Regulation section of the Association of American Law Schools (AALS); and I’ve written and submitted amicus briefs on behalf of antitrust/consumer organizations and hundreds of professors in the U.S. and California Supreme Courts and Federal, First, Second, Third, Fifth, and Seventh Circuits.
+        </p>
+        <p>
+          I am a <em>summa cum laude</em> graduate of Yale University and a <em>cum laude</em> graduate of Michigan Law School, where I was Book Review Editor of the law review. Before entering academia, I clerked for the Honorable John D. Butzner, Jr. on the U.S. Court of Appeals for the Fourth Circuit and litigated antitrust, civil, intellectual property, and sports cases at Covington &amp; Burling, in Washington, D.C.
+        </p>
+      </div>
+
+      <div class="pt-6 border-t border-stone-200 flex flex-wrap gap-3">
+        <a href="https://law.rutgers.edu/bio/mcarrier" target="_blank" rel="noopener"
+           class="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-6 py-3 rounded-md transition">
+          View Full Rutgers Faculty Profile →
+        </a>
+        <a href="#home" onclick="showPage('home')"
+           class="border border-stone-300 hover:border-slate-400 text-slate-700 font-medium text-sm px-6 py-3 rounded-md transition">
+          ← Back to Main Site
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 text-xs py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p>© 2026 Michael A. Carrier. Board of Governors Professor, Rutgers Law School.</p>
+      <div class="flex gap-5">
+        <a href="#home" onclick="showPage('home')" class="hover:text-white">Home</a>
+        <a href="#book-details" onclick="showPage('book-details')" class="hover:text-white">Book</a>
+        <a href="#academic-work" onclick="showPage('academic-work')" class="hover:text-white">Academic Work</a>
+        <a href="https://law.rutgers.edu/bio/mcarrier" target="_blank" rel="noopener" class="hover:text-white">Rutgers Bio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client-side Page & Section Navigation Script -->
+  <script>
+    function showPage(pageName) {
+      const pages = ['home', 'book-details', 'academic-work'];
+      pages.forEach(p => {
+        const el = document.getElementById('page-' + p);
+        if (el) el.classList.toggle('hidden', p !== pageName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (history.replaceState) {
+        history.replaceState(null, '', '#' + pageName);
+      }
+    }
+
+    function navigateToSection(pageName, sectionId) {
+      showPage(pageName);
+      setTimeout(() => {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 30);
+    }
+
+    function closeMobile() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    // Handle direct hash links on page load (e.g., profmichaelcarrier.com/#book-details)
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'book-details' || hash === 'academic-work') {
+        showPage(hash);
+      } else if (['about', 'books', 'appearances', 'testimony', 'awards', 'media', 'personal'].includes(hash)) {
+        navigateToSection('home', hash);
+      }
+    });
+  </script>
+
+</body>
+</html>
